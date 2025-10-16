@@ -1,0 +1,66 @@
+<!-- Service Template - Use variables like {{serviceTitle}}, {{description}}, {{accessUrl}}, {{tutorials}}, {{appLinks}}, {{whatsappLink}} -->
+
+<div>
+    <details>
+        <summary class="summary-style">
+            {{serviceTitle}}
+        </summary>
+        <div class="collapsible-content">
+            <servico-container class="servico-container">
+                <h1> {{serviceTitle}} </h1>
+                <h2>
+                    Descrição do Serviço:
+                </h2>
+                <p>{{description}}</p>
+                <a href="{{accessUrl}}"
+                   target="_blank"
+                   class="solicitar-link">
+                    Acessar
+                </a>
+
+                <!-- Tutorials section: expects an array of objects {title, videoUrl} -->
+                {{#each tutorials}}
+                <div class="container">
+                    <details>
+                        <summary>{{this.title}}</summary>
+                        <div class="section">
+                            <div class="video-container">
+                                <iframe title="YouTube video player" src="{{this.videoUrl}}"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen="allowfullscreen"></iframe>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                {{/each}}
+
+                <!-- App download links: expects an array of objects {platform, url, label} -->
+                <div class="modelo-container">
+                    <table class="tabela-modelos">
+                        <colgroup><col><col></colgroup>
+                        <thead>
+                            <tr>
+                                <th>Aplicativo Atende.net</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each appLinks}}
+                            <tr>
+                                <td>
+                                    <a href="{{this.url}}">{{this.label}}</a>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+
+                <a href="{{whatsappLink}}"
+                   target="_blank"
+                   class="solicitar-link">
+                    Whatsapp: Setor de Protocolo
+                </a>
+            </servico-container>
+        </div>
+    </details>
+</div>
